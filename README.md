@@ -31,6 +31,7 @@
 | Benchmark | FP8 Dense | PreSA (Ours) | Difference |
 | --- | ---: | ---: | ---: |
 | **900 paired 32K–128K retrieval/aggregation prompts** (`q=4`) | Dense baseline | **PreSA** | **`+0.78 pp`** (statistically indistinguishable) |
+| **150 paired 192K (`196,608`-token) retrieval prompts** (`multivalue`, `vt`, `cwe`) | Dense baseline | **PreSA (`1.6%` ctx)** | **`0.0 pp`** (95% CI `[-4.67, +4.67] pp`) |
 | **Terminal-Bench 2.1 Avg@5** (`8×H200`, `DP=2 × TP=4`, `89 × 5 = 445/arm`) | 70.79% (315/445) | **72.13% (321/445)** | **`+1.35 pp`** (95% CI `[-2.47, +5.17] pp`) |
 | **Terminal-Bench 2.1 All@5** (solved in all 5 trials) | 38 / 89 | **45 / 89** | **`+7 tasks`** |
 | **Terminal-Bench 2.1 median task wall time** | 1.00× | **1.51× faster** (`74/89` faster) | Mean LLM call `36.60 s → 16.67 s` (**2.20×**) |
@@ -124,7 +125,7 @@ The full serving settings for both arms are documented in [`docs/BEST_RECIPE.md`
 
 ## Team & Contributors
 
-PreSA was built at MIT by:
+PreSA was developed as a course project for [MIT 6.5940 (TinyML and Efficient AI Computing, Fall 2026)](https://efficientml.ai/courses/2026-fall-65940) by:
 
 | Contributor | Role & Contributions |
 | --- | --- |
