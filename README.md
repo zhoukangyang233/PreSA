@@ -1,6 +1,7 @@
 # PreSA — *Predict, Don't Wait*: Co-Scheduling Sparse-Attention Token Selection in Long-Context Agent Serving
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Report (PDF)](https://img.shields.io/badge/Report-PDF-red.svg)](docs/PreSA_report.pdf)
 [![Hugging Face Checkpoint](https://img.shields.io/badge/HuggingFace-zky233%2FPreSA--Qwen3.8--27B-yellow.svg)](https://huggingface.co/zky233/PreSA-Qwen3.8-27B)
 [![SGLang 1.0.0 Plugin](https://img.shields.io/badge/SGLang-1.0.0%20Zero--Fork%20Plugin-green.svg)](docs/DEPLOY_QWEN38_27B.md)
 
@@ -147,6 +148,8 @@ PreSA was developed as a course project for [MIT 6.5940 (TinyML and Efficient AI
 ---
 
 ## Citation
+
+Full course project report: [**`PreSA_report.pdf`**](docs/PreSA_report.pdf).
 
 ```bibtex
 @misc{zhou2026presa,
