@@ -141,9 +141,9 @@ PreSA was developed as a course project for [MIT 6.5940 (TinyML and Efficient AI
 | --- | --- |
 | **Kangyang Zhou** ([`@zhoukangyang233`](https://github.com/zhoukangyang233), `zky233@mit.edu`) | Architected, built, and evaluated the PreSA sparse decoding system and hardened FP8 serving baseline on Qwen3.8-27B: indexer training and controlled ablations, contention-aware lookahead co-scheduling, Hopper SM90a Hadamard-INT4 / cluster top-$k$ / GDN kernels, SGLang 0.5.17 and SGLang 1.0.0 sparse integration, decode speed & Terminal-Bench 2.1 experiments, Qwen3-4B 128K extrapolation & `long_gen_cot v2` forensics; poster and report writing. |
 | **Honjar Xing** ([`@Honeybee1023`](https://github.com/Honeybee1023), `honjar@mit.edu`) | Baseline implementations (Quest, RetrievalAttention) and oracle top-$k$ evaluation establishing the sparse selection accuracy reference; early indexer design and training (candidate-stage architectures, coverage-based training); initial open-source release packaging and offline reproduction harness (`reproduce.sh` / `make_tables.py`); poster and report writing. |
-| **Jiangqi Dai** (`jqdai@mit.edu`) | Oracle top-$k$ and DSA baseline studies on Qwen3-4B; evaluation pipeline. |
-| **Grace Yuan** (`yuangc@mit.edu`) | Quest baseline and evaluation; content-cluster indexer on Qwen3.5-4B; poster and report writing. |
-| **Jacqueline Wang** (`wangyj05@mit.edu`) | Evaluation pipeline extensions (MRCR, OOLONG, LongBench Pro, custom indexer integration); dense and oracle top-$k$ analyses on Qwen3-4B; poster and report writing. |
+| **Jiangqi Dai** ([`@jqdai23`](https://github.com/jqdai23), `jqdai@mit.edu`) | Oracle top-$k$ and DSA baseline studies on Qwen3-4B; evaluation pipeline. |
+| **Grace Yuan** ([`@graceyc`](https://github.com/graceyc), `yuangc@mit.edu`) | Quest baseline and evaluation; content-cluster indexer on Qwen3.5-4B; poster and report writing. |
+| **Jacqueline Wang** ([`@Woooooffy`](https://github.com/Woooooffy), `wangyj05@mit.edu`) | Evaluation pipeline extensions (MRCR, OOLONG, LongBench Pro, custom indexer integration); dense and oracle top-$k$ analyses on Qwen3-4B; poster and report writing. |
 
 ---
 
