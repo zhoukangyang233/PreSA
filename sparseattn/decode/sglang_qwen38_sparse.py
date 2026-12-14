@@ -3083,7 +3083,7 @@ class _SglangSparseRuntimeState:
 
     def load_ckpt_once(self) -> dict:
         if self.ckpt_meta is None:
-            ck = torch.load(self.ckpt_path, map_location="cpu", weights_only=False)
+            ck = torch.load(self.ckpt_path, map_location="cpu", weights_only=True)
             self.ckpt_meta = ck
             cfg = ck["indexer_cfg"]
             self.stride = int(cfg.get("layer_share_stride", 2))

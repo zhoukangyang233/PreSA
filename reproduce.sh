@@ -16,7 +16,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PDW=/tmp/pdw
+PDW=${PDW:-/tmp/pdw}
 MODEL_BF16=$PDW/models/qwen3.8-27b
 MODEL_FP8=$PDW/models/qwen3.8-27b-fp8-block128
 CKPT=$PDW/checkpoints/l4_d128_polished_45M_64k.pt

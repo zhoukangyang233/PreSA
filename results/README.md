@@ -1,6 +1,6 @@
 # Result files
 
-Raw outputs of the runs reported in the paper. `python3 reproduce/make_tables.py` rebuilds every table and
+Raw outputs of the runs reported in the report. `python3 reproduce/make_tables.py` rebuilds every table and
 figure from these files. Mass@k (attention coverage) values are stored as fractions; the tables show percent.
 
 | Report item | Files | Fields |

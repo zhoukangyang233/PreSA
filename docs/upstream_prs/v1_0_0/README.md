@@ -6,7 +6,7 @@ Each patch applies independently from **inside the `sglang/` package** with `pat
 |---|---|---|
 | [#10 — Keep CUDA out of Qwen text frontend startup](pr10_tokenizer_no_cuda_init.patch) | Separate accelerator execution from configuration, worker launch, and Qwen tokenizer startup. Use CPU transforms for the built-in warmup PNG with CPU feature transport. | Held the CUDA tripwire through TP4 FA3 EAGLE argument resolution, the single-tokenizer frontend, a four-tokenizer launch with a fresh worker, detokenizers, text tokenization, and image warmup dispatch. |
 | [#13 — Skip tensor construction on zero-growth EAGLE decode](pr13_eagle_decode_zero_growth.patch) | `srt/speculative/eagle_utils.py:1341` checks the existing reservation before creating two CPU int32 vectors and copying them to the device. `srt/mem_cache/allocation.py:847` supplies the common row-width check. | Zero growth, mixed growth, page sizes 1 and 64, mirrored and mirrorless batches, and row overflow exercised with the production sizing, allocation and request-ledger code. |
-| [#14 — Reuse captured FA3 draft-extend metadata](pr14_fa3_draft_extend_replay_dedup.patch) | `srt/speculative/eagle_draft_extend_cuda_graph_runner.py:724` identifies the backend whose update was recorded at line 541. `srt/layers/attention/flashattention_backend.py:830` selects the captured bucket and publishes the host maxima before replay at runner line 761. | Tested bucket identity, ragged query lengths in a padded bucket, SWA write-location refresh and fallback dispatch. Device execution, output parity and timing await a GPU A/B. |
+| [#14 — Reuse captured FA3 draft-extend metadata](pr14_fa3_draft_extend_replay_dedup.patch) | `srt/speculative/eagle_draft_extend_cuda_graph_runner.py:724` identifies the backend whose update was recorded at line 541. `srt/layers/attention/flashattention_backend.py:830` selects the captured bucket and publishes the host maxima before replay at runner line 761. | Tested bucket identity, ragged query lengths in a padded bucket, SWA write-location refresh and fallback dispatch. Device execution, output parity and timing are reported in the GPU A/B table below. |
 
 All line numbers refer to **stock** 1.0.0. The numbers #10, #13 and #14 are this project's labels for the three proposals.
 
@@ -61,7 +61,7 @@ For an upstream checkout at the linked commit, `git apply --check --directory=py
 ## GPU A/B results (4xH200, TP=4, Qwen3.8-27B-FP8, FA3, EAGLE, 32x128K)
 
 Each patch was overlaid on an unmodified SGLang 1.0.0 installation through `PYTHONPATH` and compared with the
-stock package on the same node (Appendix I of the report).
+stock package on the same node.
 
 | Patch | Measured effect | Output parity |
 |---|---|---|

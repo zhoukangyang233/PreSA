@@ -1,0 +1,6 @@
+# Stock SGLang 1.0.0 serving environment for PreSA (Python >= 3.11, CUDA 13.0, Hopper SM90a / H200)
+# Install torch==2.14.1 from the matching CUDA 13 index first if not already present.
+sglang==1.0.0
+sgl-fa3==0.1.0
+flashinfer-python[cu13]==0.7.4
+huggingface_hub>=0.25.0
