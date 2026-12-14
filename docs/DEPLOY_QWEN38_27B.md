@@ -19,7 +19,7 @@ Qwen3.8-27B is a 64-layer hybrid model (**48 Gated DeltaNet layers + 16 full-att
 | Component | Target SGLang Version | Status & Verification |
 | --- | --- | --- |
 | **Full Lookahead Hadamard-INT4 Sparse Decode (`sglang_qwen38_sparse.py`)** | SGLang `0.5.17` / `0.5.23` (`HEAD=535afdd`) | **Production-verified:** `11.40 ms` vs `27.50 ms` (`2.41×`) at `32×128K` (`k=4096`); 445v445 Terminal-Bench 2.1 (`72.13%` vs `70.79%`, `k=3072`, `-17.1%` 8-GPU energy) |
-| **Pure Sparse Decode Plugin (`layer_boundary` + `sgl_fa3`)** | **SGLang `1.0.0`** | **Verified (`6e12994`):** Zero monkey-patching of `DecoderLayer.forward`, `32×64K = 10.758 ms`, `32×128K = 12.036 ms`, `0.000000` max abs logprob delta vs native Dense on 4×H200 TP=4 (`tests/test_sglang10_sparse_compat.py`) |
+| **Pure Sparse Decode Plugin (`layer_boundary` + `sgl_fa3`)** | **SGLang `1.0.0`** | **Verified (`6e12994`):** Zero monkey-patching of `DecoderLayer.forward`, `32×128K = 11.73 ms` vs `29.57 ms` dense (`2.52×`, `8,574 tok/s`, stock default `30.86 ms`), `2,338/2,338` zero-diff dense parity on 4×H200 TP=4 (`tests/test_sglang10_sparse_compat.py`) |
 | **Standalone Dense-Serving PRs (`#10`, `#13`, `#14`)** | **SGLang `1.0.0`** | **Production-verified:** 10/10 CPU tests (`tests/test_sglang10_pr_patches.py`) + 4×H200 TP=4 GPU A/B (`docs/upstream_prs/v1_0_0/`) |
 
 ---
@@ -46,7 +46,7 @@ For standard API serving on **stock SGLang `1.0.0`** (uses native `layer_boundar
 ```bash
 python3 scripts/serve_qwen38_sparse.py \
   --model-path /path/to/Qwen3.8-27B-FP8-Block128 \
-  --sparse-ckpt /path/to/l4_d128_polished_45M_64k.pt \
+  --sparse-ckpt zky233/PreSA-Qwen3.8-27B \
   --tp 4 \
   --port 30000 \
   --enable-eagle3
@@ -114,7 +114,7 @@ python3 -u scripts/run_slot1_sglang_tb21_x2.py \
 The deployed checkpoint (`l4_d128_polished_45M_64k.pt`) is a lightweight frozen-backbone `L-4` lookahead indexer (`D=128`, `R=2`, `G=4`, mix-LSE, 50% RoPE, Q/K RMSNorm, Muon) trained on Longmino + SWE-smith + OpenThoughts3 code and polished at 64K context (`96.45%` / `92.69%` / `81.77%` `Mass@3072` on SWE-smith at 16K/64K/128K).
 
 - **Drop-in +1.83 pp upgrade recipe (Suites F/G):** Adding PoSE + 40 steps (10.3M tokens) of 64K continued training lifts 128K `Mass@3072` from `82.01%` to **`83.84%`** at zero inference overhead.
-- **Training & data preparation:** See [`reproduce/README.md`](../reproduce/README.md) and [`scripts/train_track1a_v2_balancing.py`](../scripts/train_track1a_v2_balancing.py).
+- **Training & data preparation:** See [`reproduce.sh`](../reproduce.sh), [`results/README.md`](../results/README.md), and [`scripts/train_track1a_v2_balancing.py`](../scripts/train_track1a_v2_balancing.py).
 - **Zero-retrain INT4 deployment:** Hadamard rotation (`SGLANG_SPARSE_IK_INT4_HAD=1`) is applied purely at inference time on the BF16 checkpoint—no INT4 QAT is required.
 
 ---

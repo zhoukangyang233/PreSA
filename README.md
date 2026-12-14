@@ -43,7 +43,7 @@
 
 ## Quick Start 1: Serve Pre-Trained PreSA on Stock SGLang 1.0.0 (No Retraining)
 
-The deployed, paper-identical PreSA indexer checkpoint (`l4_d128_polished_45M_64k.pt`, 506 MB, `126.5M` params) is hosted on Hugging Face at **[`zky233/PreSA-Qwen3.8-27B`](https://huggingface.co/zky233/PreSA-Qwen3.8-27B)**.
+The deployed PreSA indexer checkpoint (`l4_d128_polished_45M_64k.pt`, 506 MB, `126.5M` params) is hosted on Hugging Face at **[`zky233/PreSA-Qwen3.8-27B`](https://huggingface.co/zky233/PreSA-Qwen3.8-27B)**.
 
 ```bash
 git clone https://github.com/zhoukangyang233/PreSA && cd PreSA
@@ -119,7 +119,7 @@ The full serving settings for both arms are documented in [`docs/BEST_RECIPE.md`
 - **Terminal-Bench, sparse arm.** Full per-task summaries were archived for the dense arm only; sparse-arm counts and 8-GPU node energy readings are transcribed from the run report into [`results/terminal_bench/final_5x/sparse_d128_s4_reported.json`](results/terminal_bench/final_5x/sparse_d128_s4_reported.json), and `make_tables.py` notes this explicitly.
 - **Decode benchmark `k`.** The archived 0.5.17 sparse decode runs set `SGLANG_SPARSE_K=3072` (unread by that runtime), so they ran at default `k=4096` (as stated in the paper). `run_decode_bench.py` matches that default; pass `--sparse-k 3072` to match Terminal-Bench.
 - **Decode-benchmark prompts.** Captured Terminal-Bench agent sessions are not public, so `run_decode_bench.py` falls back to public SWE-smith trajectories (override with `PDW_DECODE_CORPUS`).
-- **Indexer training.** Ablation suites run directly as coded; `./reproduce.sh train` recreates the 4-stage schedule of the deployed checkpoint, or download the exact paper checkpoint directly from [`zky233/PreSA-Qwen3.8-27B`](https://huggingface.co/zky233/PreSA-Qwen3.8-27B).
+- **Indexer training.** Ablation suites run directly as coded; `./reproduce.sh train` recreates the 4-stage schedule of the deployed checkpoint, or download the exact deployed checkpoint directly from [`zky233/PreSA-Qwen3.8-27B`](https://huggingface.co/zky233/PreSA-Qwen3.8-27B).
 
 ---
 
@@ -140,12 +140,12 @@ PreSA was developed as a course project for [MIT 6.5940 (TinyML and Efficient AI
 ## Citation
 
 ```bibtex
-@article{zhou2026presa,
-  title   = {Predict, Don't Wait: Co-Scheduling Sparse-Attention Token Selection in Long-Context Agent Serving},
-  author  = {Zhou, Kangyang and Xing, Honjar and Dai, Jiangqi and Yuan, Grace and Wang, Jacqueline},
-  journal = {Preprint},
-  year    = {2026},
-  url     = {https://github.com/zhoukangyang233/PreSA}
+@misc{zhou2026presa,
+  title        = {Predict, Don't Wait: Co-Scheduling Sparse-Attention Token Selection in Long-Context Agent Serving},
+  author       = {Zhou, Kangyang and Xing, Honjar and Dai, Jiangqi and Yuan, Grace and Wang, Jacqueline},
+  howpublished = {MIT 6.5940 Course Project Report},
+  year         = {2026},
+  url          = {https://github.com/zhoukangyang233/PreSA}
 }
 ```
 
