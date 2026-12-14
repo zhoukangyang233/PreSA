@@ -56,34 +56,22 @@ _LEGACY_FASTPATH_PREFIXES = ("SGLANG_FASTPATH_", "SGLANG_GDN_")
 def sitecustomize_source(repo_dir: Path = REPO_ROOT) -> str:
     """Return sitecustomize.py that registers PreSA runtime hooks in every worker."""
     repo_str = str(Path(repo_dir).resolve())
-    return (
-        "import os, sys
-"
-        f"_repo = {repo_str!r}
-"
-        "if _repo not in sys.path:
-"
-        "    sys.path.insert(0, _repo)
-"
-        "if os.environ.get('SGLANG_QWEN38_FASTPATH', '0') == '1':
-"
-        "    try:
-"
-        "        import sparseattn.decode.sglang_qwen38_fastpath as _fp
-"
-        "        _fp.install()
-"
-        "    except Exception as _e:
-"
-        "        print(f'[sitecustomize] fastpath install skipped: {_e}', flush=True)
-"
-        "if os.environ.get('SGLANG_QWEN38_SPARSE_CKPT', '').strip():
-"
-        "    import sparseattn.decode.sglang_qwen38_sparse as _sp
-"
-        "    _sp.install()
-"
-    )
+    lines = [
+        "import os, sys",
+        f"_repo = {repo_str!r}",
+        "if _repo not in sys.path:",
+        "    sys.path.insert(0, _repo)",
+        "if os.environ.get('SGLANG_QWEN38_FASTPATH', '0') == '1':",
+        "    try:",
+        "        import sparseattn.decode.sglang_qwen38_fastpath as _fp",
+        "        _fp.install()",
+        "    except Exception as _e:",
+        "        print(f'[sitecustomize] fastpath install skipped: {_e}', flush=True)",
+        "if os.environ.get('SGLANG_QWEN38_SPARSE_CKPT', '').strip():",
+        "    import sparseattn.decode.sglang_qwen38_sparse as _sp",
+        "    _sp.install()",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def write_sitecustomize(hook_dir: Path, repo_dir: Path = REPO_ROOT) -> Path:

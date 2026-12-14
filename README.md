@@ -6,6 +6,8 @@
 
 **PreSA** (*Predictive Sparse Attention*) speeds up long-context decoding on frozen hybrid attention models (**Qwen3.8-27B**) by predicting sparse token selection four layers ahead, compressing indexer keys on-the-fly to **Hadamard-INT4** (`66 B/token/layer/GPU`, zero INT4 retraining), and co-scheduling bounded scoring slices inside tensor-parallel NVSwitch all-reduce windows within a single CUDA graph.
 
+![PreSA 2.52× decode speedup on Qwen3.8-27B FP8 (32×128K, 4×H200)](docs/figures/presa_demo.gif)
+
 1. **Cross-layer prediction (`L-4`):** Full-attention layer $L$'s sparse query is predicted from the hidden state $h_{L-4}$ entering the previous full-attention layer, opening a 4-layer scheduling window while keeping all backbone weights frozen (`126.5M` indexer params = `0.47%` of 27B; `44.9M` total tokens across the 16K and 64K training stages).
 2. **Contention-aware co-scheduling:** Scoring runs on a side CUDA stream in bounded slices paced at existing all-reduce boundaries across layers $L{-}4 \dots L{-}1$; Hopper cluster top-$k$ finishes just before layer $L$ hands exact indices to unmodified FlashAttention-3.
 3. **Zero-retrain Hadamard-INT4 indexer keys:** Keys are rotated with a Walsh-Hadamard transform and stored as symmetric per-token INT4 (`64 B` payload + `2 B` FP16 scale), speeding up scoring **4.28×** (`97.4 µs/layer` vs `417.2 µs/layer` against our Triton FP8 reference: `2.00×` smaller payload × `2.14×` SM90a kernel efficiency, 0B register spill) without INT4 retraining.
@@ -38,6 +40,16 @@
 | **Terminal-Bench 2.1 timeouts & 8-GPU energy** | 66 timeouts / 8.75 kWh | **50 timeouts / 7.25 kWh** | **`-24.2%` timeouts / `-17.1%` energy** *(partially reflects wider sparse admission cap)* |
 
 ![Decode step latency and Terminal-Bench progress](docs/figures/results_overview.png)
+
+### 3. Real Terminal-Bench 2.1 Replays (100% Recorded Harbor Trial Timestamps)
+
+Full 89-task × 5-trial (`445 vs 445`) live replay on `8×H200` (`DP=2 × TP=4`; `321/445 = 72.13%` vs `315/445 = 70.79%`, `All@5 45/89` vs `38/89`, `-24.2%` timeouts, `-17.1%` 8-GPU energy; sparse arm also ran a wider admission cap `48×2` vs `36×2`):
+
+![Terminal-Bench 2.1 445-vs-445 Real Trial Replay](docs/figures/tb21_replay.gif)
+
+Single-task 5-trial replay on `polyglot-rust-c` (`5/5 PASS` on both arms; all 5 PreSA trials `4.0–11.7 min` finish before FP8 Dense's fastest `13.1 min`, **2.38×** median / **2.58×** mean wall-time speedup):
+
+![Single-Task Real Replay: polyglot-rust-c](docs/figures/tb21_single_task.gif)
 
 ---
 
@@ -101,8 +113,8 @@ We do not fork SGLang; runtime hooks load via `PYTHONPATH` (`sitecustomize.py`) 
 | --- | --- |
 | Standalone SGLang 1.0.0 / 0.5.17 OpenAI launcher | [`scripts/serve_qwen38_sparse.py`](scripts/serve_qwen38_sparse.py), [`docs/DEPLOY_QWEN38_27B.md`](docs/DEPLOY_QWEN38_27B.md) |
 | Lookahead sparse runtime & `s3_ar` co-scheduling | [`sparseattn/decode/sglang_qwen38_sparse.py`](sparseattn/decode/sglang_qwen38_sparse.py) |
-| Hopper SM90a Hadamard-INT4 scorer & cluster top-$k$ | [`sparseattn/decode/d128_int4_cuda.py`](sparseattn/decode/d128_int4_cuda.py), [`sparseattn/decode/fast_paged_topk.cu`](sparseattn/decode/fast_paged_topk.cu) |
-| CUDA GDN verify & deferred state commit | [`sparseattn/decode/gdn_verify_cuda.py`](sparseattn/decode/gdn_verify_cuda.py), [`sparseattn/decode/gdn_deferred_commit.py`](sparseattn/decode/gdn_deferred_commit.py) |
+| Hopper SM90a Hadamard-INT4 scorer & cluster top-$k$ | [`sparseattn/decode/hopper_d128_int4_cuda.py`](sparseattn/decode/hopper_d128_int4_cuda.py), [`sparseattn/decode/fast_paged_topk.cu`](sparseattn/decode/fast_paged_topk.cu) |
+| CUDA GDN verify & deferred state commit | [`sparseattn/decode/gdn_verify_cuda.cu`](sparseattn/decode/gdn_verify_cuda.cu), [`sparseattn/decode/gdn_verify_v7_cuda.py`](sparseattn/decode/gdn_verify_v7_cuda.py), [`sparseattn/decode/gdn_deferred_commit.py`](sparseattn/decode/gdn_deferred_commit.py) |
 | Indexer architecture & training / ablation scripts | [`sparseattn/research/multi_student_trainer.py`](sparseattn/research/multi_student_trainer.py), [`scripts/train_track1_r8_and_l4.py`](scripts/train_track1_r8_and_l4.py), [`scripts/train_track1a_v2_balancing.py`](scripts/train_track1a_v2_balancing.py) |
 | Serving fastpath & scheduler runtime hooks (0.5.17) | [`sparseattn/decode/sglang_qwen38_fastpath.py`](sparseattn/decode/sglang_qwen38_fastpath.py), [`sparseattn/decode/sglang_scheduler_patches.py`](sparseattn/decode/sglang_scheduler_patches.py) |
 | Archived standalone SGLang 1.0.0 dense patches | [`docs/upstream_prs/v1_0_0/`](docs/upstream_prs/v1_0_0/), [`tests/test_sglang10_pr_patches.py`](tests/test_sglang10_pr_patches.py) |
