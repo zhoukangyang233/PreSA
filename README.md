@@ -48,9 +48,9 @@ Full 89-task × 5-trial (`445 vs 445`) live replay on `8×H200` (`DP=2 × TP=4`;
 
 ![Terminal-Bench 2.1 445-vs-445 Real Trial Replay](docs/figures/tb21_replay.gif)
 
-Single-task 5-trial replay on `polyglot-rust-c` (`5/5 PASS` on both arms; all 5 PreSA trials `4.0–11.7 min` finish before FP8 Dense's fastest `13.1 min`, **2.38×** median / **2.58×** mean wall-time speedup):
+Single-task 5-trial replay on `distribution-search` (`5/5 PASS` on both arms; PreSA generates **+20% more output tokens** on average — `40.6K` vs `33.9K` — yet finishes **2.52×** faster in median wall time `5.1m` vs `12.8m`, with **2.24×** higher effective output speed `107.2` vs `47.9 tok/s`):
 
-![Single-Task Real Replay: polyglot-rust-c](docs/figures/tb21_single_task.gif)
+![Single-Task Real Replay: distribution-search](docs/figures/tb21_single_task.gif)
 
 ---
 
