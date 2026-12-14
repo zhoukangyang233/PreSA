@@ -48,7 +48,7 @@ Full 89-task × 5-trial (`445 vs 445`) live replay on `8×H200` (`DP=2 × TP=4`;
 
 ![Terminal-Bench 2.1 445-vs-445 Real Trial Replay](docs/figures/tb21_replay.gif)
 
-Single-task 5-trial replay on `distribution-search` (`5/5 PASS` on both arms; PreSA generates **+20% more output tokens** on average — `40.6K` vs `33.9K` — yet finishes **2.52×** faster in median wall time `5.1m` vs `12.8m`, with **2.24×** higher effective output speed `107.2` vs `47.9 tok/s`):
+Illustrative 5-trial single-task replay on `distribution-search` (`5/5 PASS` on both arms; PreSA emits **+20% more output tokens** on average — `40.6K` vs `33.9K` — at **2.24×** higher effective output speed `107.2` vs `47.9 tok/s`; across all 89 tasks / 445 trials, PreSA achieves **1.51×** median paired task speedup [`74/89` faster] and **2.20×** faster mean LLM call latency `36.60 s → 16.67 s`):
 
 ![Single-Task Real Replay: distribution-search](docs/figures/tb21_single_task.gif)
 
